@@ -3,6 +3,8 @@ title: 旅行者1号
 date: 2014-07-04 23:54:00
 categories: essay
 toc: true
+cover: https://pic.yvonshong.com/2014/voyager-1-221.webp
+
 ---
 
 > “旅行者1号 / 1977年发射 / 经过了36年 / 终于冲出了太阳系进入了外太空的星际空间

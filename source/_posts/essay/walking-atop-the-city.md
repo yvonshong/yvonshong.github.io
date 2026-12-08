@@ -3,6 +3,8 @@ title: 走在城市之巅
 date: 2015-07-09 01:35:00
 categories: essay
 toc: true
+cover: https://pic.yvonshong.com/2015/walking-atop-the-city-15.webp
+
 ---
 
 2015年6月25日至7月3日
