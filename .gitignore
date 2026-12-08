@@ -8,3 +8,4 @@ public/
 static/image/
 tools/zhimg/
 .env
+*.pyc

@@ -35,8 +35,6 @@ gitflow 最主要的是区分了 master-develop，并在 develop 上建立 featu
 
 ![gitflow](https://pic.yvonshong.com/o_git-flow-nvie.webp)
 
-C:\Users\daiwe\Documents\picbed\o_git-flow-nvie.png
-
 ## 踩的坑
 
 AJAX 的 POST 请求是异步操作
