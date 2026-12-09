@@ -3,7 +3,7 @@ title: 就像喜欢当年喜欢着你的我自己
 date: 2012-01-14 01:17:00
 categories: essay
 toc: true
-cover: https://pic.yvonshong.com/qKYvjPJsGXumrDL.webp
+cover: https://pic.yvonshong.com/2012/the-me-who-loved-you-back-then-1.webp
 ---
 
 看完《那些年》后 想写些东西 算是假期影评作业+学期总结
