@@ -1,0 +1,515 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>使用DJI cellular替代无忧行托管sim卡 | Yvon Shong</title><meta name="author" content="Yvon Shong"><meta name="copyright" content="Yvon Shong"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="移动的无忧行大概率因为电诈滥用被无限期暂停了。它能托管移动号码，在 App 里收短信、接电话，出境的时候超好用。这一停，海外版 iPhone 只有一个实体卡槽（还得留给流量卡），单卡用户就无辜受伤了。 靠 DJI cellular 模块 + 家里的小主机 + Cloudflare Tunnel + 随行号，跑起了一个还算满足我需求的服务。现在 iPhone 在外面也能接家里这个号的电话和短信，还能">
+<meta property="og:type" content="article">
+<meta property="og:title" content="使用DJI cellular替代无忧行托管sim卡">
+<meta property="og:url" content="https://yvonshong.com/2026/12/08/sim-card-hosting-with-dji-cellular/">
+<meta property="og:site_name" content="Yvon Shong">
+<meta property="og:description" content="移动的无忧行大概率因为电诈滥用被无限期暂停了。它能托管移动号码，在 App 里收短信、接电话，出境的时候超好用。这一停，海外版 iPhone 只有一个实体卡槽（还得留给流量卡），单卡用户就无辜受伤了。 靠 DJI cellular 模块 + 家里的小主机 + Cloudflare Tunnel + 随行号，跑起了一个还算满足我需求的服务。现在 iPhone 在外面也能接家里这个号的电话和短信，还能">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pic.yvonshong.com/HAbatdcnuM37PKf.webp">
+<meta property="article:published_time" content="2026-12-08T12:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-09T11:07:14.108Z">
+<meta property="article:author" content="Yvon Shong">
+<meta property="article:tag" content="Yvon Shong, 个人博客, 技术, 随笔, 摄影, 算法， 自动驾驶， 全栈开发">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://pic.yvonshong.com/HAbatdcnuM37PKf.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "使用DJI cellular替代无忧行托管sim卡",
+  "url": "https://yvonshong.com/2026/12/08/sim-card-hosting-with-dji-cellular/",
+  "image": "https://pic.yvonshong.com/HAbatdcnuM37PKf.webp",
+  "datePublished": "2026-12-08T12:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Yvon Shong",
+      "url": "https://yvonshong.com"
+    }
+  ]
+}</script><link rel="shortcut icon" href="https://pic.yvonshong.com/screenshot-20251210-230924.webp"><link rel="canonical" href="https://yvonshong.com/2026/12/08/sim-card-hosting-with-dji-cellular/"><link rel="preconnect" href="https://gcore.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.5.2"><link rel="stylesheet" href="https://gcore.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', () => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script async="async" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle = window.adsbygoogle || []).push({
+  google_ad_client: 'ca-pub-7920127555199797',
+  enable_page_level_ads: 'true'
+});</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":true,"top_n_per_article":1,"unescape":false,"pagination":{"enable":true,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://gcore.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '使用DJI cellular替代无忧行托管sim卡',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 6.3.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="Yvon Shong" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/HAbatdcnuM37PKf.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">71</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">26</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/categories/tech/"><i class="fa-fw fas fa-microchip"></i><span> 技术</span></a></div><div class="menus_item"><a class="site-page" href="/categories/essay/"><i class="fa-fw fas fa-pen-nib"></i><span> 随笔</span></a></div><div class="menus_item"><a class="site-page" href="https://yvonshong.com/gallery/"><i class="fa-fw fas fa-images"></i><span> 画廊</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Yvon Shong</span></a><a class="nav-page-title" href="/"><span class="site-name">使用DJI cellular替代无忧行托管sim卡</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/categories/tech/"><i class="fa-fw fas fa-microchip"></i><span> 技术</span></a></div><div class="menus_item"><a class="site-page" href="/categories/essay/"><i class="fa-fw fas fa-pen-nib"></i><span> 随笔</span></a></div><div class="menus_item"><a class="site-page" href="https://yvonshong.com/gallery/"><i class="fa-fw fas fa-images"></i><span> 画廊</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">使用DJI cellular替代无忧行托管sim卡</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-08T12:00:00.000Z" title="发表于 2026-12-08 20:00:00">2026-12-08</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/tech/">tech</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>6分钟</span></span></div></div></div><article class="container post-content" id="article-container"><p>移动的无忧行大概率因为电诈滥用被无限期暂停了。它能托管移动号码，在 App 里收短信、接电话，出境的时候超好用。这一停，海外版 iPhone 只有一个实体卡槽（还得留给流量卡），单卡用户就无辜受伤了。</p>
+<p>靠 DJI cellular 模块 + 家里的小主机 + Cloudflare Tunnel + 随行号，跑起了一个还算满足我需求的服务。现在 iPhone 在外面也能接家里这个号的电话和短信，还能外呼、发短信，这两样无忧行都做不到。</p>
+<p>部署脚本和完整步骤都放在了 <a target="_blank" rel="noopener" href="https://github.com/yvonshong/suixinghao">yvonshong/suixinghao</a>。随行号原版只支持 Unraid，我在它的基础上主要做了两件事：</p>
+<ol>
+<li><strong>移植到 Windows 的 WSL2 + Docker Desktop</strong>：用 usbipd 把模块直通进 WSL2，开机自动挂载，所有服务容器化，家里一台普通 Windows 小主机就能跑，不用单独装 NAS 系统。详见<a href="#%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84">整体结构</a>。</li>
+<li><strong>在家自动走局域网，不绕 Cloudflare Tunnel</strong>：软路由本地 DNS + 小主机上的 HTTPS 反代，同一个域名在家直连小主机，出门走 Tunnel，App 不用切任何配置。详见<a href="#%E5%86%85%E5%A4%96%E7%BD%91%E8%AE%BF%E9%97%AE">内外网访问</a>。</li>
+</ol>
+<span id="more"></span>
+
+<h2 id="为什么是这套方案"><a href="#为什么是这套方案" class="headerlink" title="为什么是这套方案"></a>为什么是这套方案</h2><p>需求其实很简单：国内号码的卡放在家里，人在外面也能用这个号打电话、收验证码。</p>
+<p>市面上的思路大概几种：</p>
+<ul>
+<li><strong>运营商自己的托管</strong>（无忧行这类）：最省心，但说停就停。</li>
+<li><strong>双卡手机 / 副机 + 转发</strong>：短信转发好做，电话就只能呼叫转移，外呼不了，呼转在国外还要算漫游费。</li>
+<li><strong>4G 模块 + SIP</strong>：把模块变成一个 SIP 网关，手机上用 SIP 客户端。功能最完整，但 SIP/RTP 走 UDP，Cloudflare Tunnel 不支持；要从外面连回家只能开端口或者一直挂着 Tailscale 组网，我都不太想。</li>
+<li><strong>4G 模块 + 随行号</strong>：<a target="_blank" rel="noopener" href="https://github.com/callmepopo/Suixinghao">随行号</a>的服务端把模块的语音、短信包装成 HTTPS / WebSocket 接口，iOS App 走 CallKit，锁屏来电和系统电话一样。走的是 HTTP，正好能套 Cloudflare Tunnel，不需要公网 IP。</li>
+</ul>
+<p>最后选了最后一种。</p>
+<h2 id="硬件：DJI-cellular-一代"><a href="#硬件：DJI-cellular-一代" class="headerlink" title="硬件：DJI cellular 一代"></a>硬件：DJI cellular 一代</h2><p>DJI 一代 4G 模块（型号 QDC507，USB 里显示为 DJI Baiwang）本来是给无人机图传用的蜂窝模块，解锁后在系统里识别为移远 EC25，可以当普通 4G 模块用：</p>
+<ul>
+<li>有 AT 口，能收发短信、打电话；</li>
+<li>解锁之后有 root ADB，能打开 UAC 声卡，通话音频可以直接从 USB 走；</li>
+<li>支持 VoLTE（实测联通卡可用）。</li>
+</ul>
+<p>出厂状态下 ADB 和声卡是关着的，USB 身份是 <code>2ca3:4006</code>。按 <a target="_blank" rel="noopener" href="https://github.com/mccding/CellBridge">CellBridge</a> 的流程，用 <code>AT+QADBKEY?</code> 拿到挑战值，按公开算法算出解锁密码，再改 <code>usbcfg</code> 打开 ADB 和 UAC，模块会变成 <code>2c7c:0125</code>（Quectel EC25）。这一步会持久改动模块配置，脚本里会先备份原值，可以写回去。</p>
+<h2 id="整体结构"><a href="#整体结构" class="headerlink" title="整体结构"></a>整体结构</h2><p>家里的小主机是一台 Windows，所以没走随行号原版的 Unraid，而是改成了 WSL2 + Docker Desktop：</p>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">iPhone「随行号」App</span><br><span class="line">   │  HTTPS / WebSocket（https://voice.你的域名）</span><br><span class="line">   ▼</span><br><span class="line">Cloudflare 边缘 ──(Tunnel, QUIC)──┐</span><br><span class="line">                                   ▼</span><br><span class="line">Windows 小主机</span><br><span class="line"> ├─ usbipd-win：把 USB 模块直通给 WSL2</span><br><span class="line"> └─ WSL2 + Docker Desktop（容器都用 host 网络）</span><br><span class="line">     ├─ hideck              模块发现、短信、统一 AT 队列</span><br><span class="line">     ├─ suixinghao-voice    随行号服务端：电话、音频、App Key、推送</span><br><span class="line">     ├─ suixinghao-sms-guard  守护：防飞行模式 / 短信存储写满，验证码转发</span><br><span class="line">     └─ suixinghao-tunnel   cloudflared</span><br><span class="line">                │ USB（AT 口 + UAC 声卡 + ADB）</span><br><span class="line">                ▼</span><br><span class="line">       DJI QDC507 + SIM 卡（开通 VoLTE）</span><br></pre></td></tr></tbody></table></figure>
+
+<p>几个组件的分工：</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/dorssel/usbipd-win">usbipd-win</a></td>
+<td>把 USB 模块直通进 WSL2，WSL 自带内核已经有 <code>option</code>、<code>snd-usb-audio</code>，不用编内核</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/yibaiba/hideck">HiDeck</a></td>
+<td>管模块：发现设备、收发短信、把所有 AT 命令排成一个队列</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/moluncn/mavo">MaVo</a></td>
+<td>模块侧的语音驱动，通过 ADB 推进模块里加载</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/callmepopo/Suixinghao">随行号服务端</a></td>
+<td>voice-web，负责电话、音频流、App Key、推送</td>
+</tr>
+<tr>
+<td>sms-guard</td>
+<td>自己写的小守护脚本，后面细说</td>
+</tr>
+<tr>
+<td>cloudflared</td>
+<td>把 <code>voice.你的域名</code> 转到本机 <code>127.0.0.1:7581</code></td>
+</tr>
+</tbody></table>
+<p>锁屏推送用的是随行号作者的官方中继，不需要自己的 Apple 开发者账号，也不用 VPS。</p>
+<h2 id="部署流程概要"><a href="#部署流程概要" class="headerlink" title="部署流程概要"></a>部署流程概要</h2><p>详细命令都在仓库 README 里，这里只列步骤：</p>
+<ol>
+<li><strong>直通模块</strong>：<code>usbipd bind</code> + <code>usbipd attach --wsl --auto-attach</code>。仓库里有个 Windows 计划任务脚本，登录后自动挂载，模块重启也能自动挂回去。</li>
+<li><strong>只读探测</strong>：<code>scripts/probe.sh</code> 只发查询命令，确认型号、SIM、信号、VoLTE 状态。</li>
+<li><strong>开 ADB + 声卡</strong>：<code>scripts/enable-adb-uac.sh</code>，之后要重新 <code>usbipd bind</code> 新的 USB 设备。</li>
+<li><strong>编译服务端</strong>：在 Docker 里用 Go 编译 voice-web，WSL 里不用装 Go。</li>
+<li><strong>下载驱动</strong>：MaVo 的 release 包里取出两个内核模块和一个 PCM bridge，对照校验清单。</li>
+<li><strong>起服务</strong>：先起 HiDeck 添加设备，再起 voice 和 sms-guard。</li>
+<li><strong>Cloudflare Tunnel</strong>：Zero Trust 后台建 tunnel，Published application 指向 <code>http://127.0.0.1:7581</code>，本地用 token 起 cloudflared。</li>
+<li><strong>App</strong>：网页上签发 App Key，App 里填服务地址和 Key，再申请锁屏推送。</li>
+</ol>
+<p>随行号 App 在 App Store 上架，但不含国区，需要切一个美区或港区的 Apple ID 下载。</p>
+<h2 id="内外网访问"><a href="#内外网访问" class="headerlink" title="内外网访问"></a>内外网访问</h2><p>在外面的时候，App 走 <code>https://voice.你的域名</code>，经 Cloudflare Tunnel 回家。</p>
+<p>在家的时候再绕一圈 Cloudflare 就很蠢了。域名本来就托管在 Cloudflare，公网上 <code>voice.你的域名</code> 解析到 Tunnel；我在家里软路由上再加一条本地 DNS，把同一个域名解析到小主机的局域网地址。</p>
+<p>光改解析还不够：服务端只在 <code>127.0.0.1:7581</code> 上监听 http，App 用的却是 <code>https://</code>。所以小主机上又跑了 Caddy / nginx 做反向代理，在局域网里接住 443 的 HTTPS 请求，转给本机的 7581。</p>
+<p>证书用 Let’s Encrypt 的 DNS 验证（DNS-01）签发：给反代一个只有该域名 DNS 编辑权限的 Cloudflare API Token，签发和续期时它自己去 Cloudflare 加一条 TXT 记录完成验证。这样小主机不用对公网开 80 / 443 端口，也能拿到正规证书，App 在家和在外看到的是同一个域名、同样受信任的证书。</p>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">在外：App ─► Cloudflare ─► Tunnel(cloudflared) ─► 127.0.0.1:7581</span><br><span class="line">在家：App ─► 软路由 DNS ─► 小主机反代(443) ─► 127.0.0.1:7581</span><br></pre></td></tr></tbody></table></figure>
+
+<p>这样 App 不用改任何配置：在家自动走局域网，出门自动走 Tunnel。</p>
+<h2 id="验证码自动填充"><a href="#验证码自动填充" class="headerlink" title="验证码自动填充"></a>验证码自动填充</h2><p>用了一阵发现一个体验问题：iOS 键盘上方的「来自信息」验证码填充只认系统「信息」App，第三方 App 收到的短信没法自动填。这个要靠app开发者来实现了。</p>
+<p>但 iOS 17 起系统也会从「邮件」App 里识别验证码。所以让 sms-guard 顺便做了个转发：每 5 秒查一次新短信，含验证码的就用 iCloud 的 App 专用密码发一封邮件给自己。iCloud 邮件是推送的，几秒就到，键盘上方会显示「来自邮件」，再打开「使用后删除」，邮箱也不会堆满验证码。</p>
+<p>Gmail 在 iOS 邮件里不推送，Outlook 个人账号又停用了密码 SMTP，所以只推荐 iCloud。</p>
+<h2 id="用下来"><a href="#用下来" class="headerlink" title="用下来"></a>用下来</h2><ul>
+<li>来电是 CallKit，锁屏和系统电话一样弹出来，接听双向有声。</li>
+<li>能外呼、能发短信，这点比无忧行还强。</li>
+<li>一个号一个模块，家里需要一台常开的机器，模块和小主机重启后能自动恢复。</li>
+<li>隐私上，短信、通话都只在自己的机器上，只有推送经过随行号的中继。</li>
+</ul>
+<p>需要注意的是 HiDeck 是 PolyForm Noncommercial 许可，禁止商用；MaVo 的内核模块是 GPL-2.0。我的仓库只是部署适配，不包含它们的源码和二进制，要自己按 README 去原项目获取。</p>
+<h2 id="致谢"><a href="#致谢" class="headerlink" title="致谢"></a>致谢</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/callmepopo/Suixinghao">callmepopo/Suixinghao</a>：服务端、网页、iOS App</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/mccding/CellBridge">mccding/CellBridge</a>：QDC507 开 ADB / UAC 的流程</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/yibaiba/hideck">yibaiba/hideck</a>：模块管理和短信</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/moluncn/mavo">moluncn/mavo</a>：模块语音驱动</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/iniwex5/dji-voice-go">iniwex5/dji-voice-go</a>：QADBKEY 算法参考</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://yvonshong.com">Yvon Shong</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://yvonshong.com/2026/12/08/sim-card-hosting-with-dji-cellular/">https://yvonshong.com/2026/12/08/sim-card-hosting-with-dji-cellular/</a></span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="https://pic.yvonshong.com/HAbatdcnuM37PKf.webp" data-sites="facebook,twitter,wechat,weibo"></div><link rel="stylesheet" href="https://gcore.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://gcore.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>人民币版的赞</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="https://pic.yvonshong.com/It31kXcofTA9UB2.webp" rel="external nofollow noreferrer" target="_blank"><img class="post-qr-code-img" src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/It31kXcofTA9UB2.webp" alt="Wechat"/></a><div class="post-qr-code-desc">Wechat</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/08/15/autonomous-vehicle-timesync/" title="从零搭建自动驾驶车：传感器的时间同步与触发"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">从零搭建自动驾驶车：传感器的时间同步与触发</div></div><div class="info-2"><div class="info-item-1">在自动驾驶系统里，车上往往搭载了多颗高清相机、激光雷达和毫米波雷达。你可以把它们想象成一群各自戴着不同品牌手表的“目击证人”。如果这些手表的时间没有被强行对齐，当一辆对向来车高速驶过时，相机记录的画面是“下午3点整”，而雷达记录的点云却可能显示“下午3点零2毫秒”。 当下游的感知算法试图把这些来自不同传感器的“证词”揉在一起进行多传感器融合时，工程灾难就发生了。最直观的痛点就是产生“幽灵障碍物”——由于这看似微不足道的时间差，运动物体在算法推算出的位置与真实物理位置发生了严重偏移。 当你在做联合标定，尝试把激光雷达的三维点云投影到二维图像上时，会发现电线杆和车辆的边缘怎么也重叠不上。特别是在车辆高速行驶时，哪怕仅仅几毫秒的时间误差，都会被瞬间放大成几十厘米的定位误差。 因此，为了实现精准的传感器前融合并降低控制延迟，我们必须在底层构建一套极其严谨的硬件级授时体系，把全车所有传感器的“手表”，强行拨到绝对一致的微秒级精度。  一、时钟源设备和常见协议惯性导航（GNSS/IMU） 最常见的绝对时间提供者。通过接收卫星信号解算出高精度时间，并下发给其他设备。缺点是严重依赖卫星信号，长期...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="disqus_thread"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/HAbatdcnuM37PKf.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Yvon Shong</div><div class="author-info-description">人生应当如盛夏🔆</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">71</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">26</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener external nofollow noreferrer" href="http://zhihu.com/people/yvonshong"><i class="fab fa-zhihu"></i><span>关注知乎</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://space.bilibili.com/6083595" rel="external nofollow noreferrer" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a><a class="social-icon" href="http://github.com/yvonshong" target="_blank" title="Github"><i class="fab fa-github" style="color: #dbd6d1;"></i></a><a class="social-icon" href="mailto:i@yvonshong.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #f0ad4e;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #f26522;"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E8%BF%99%E5%A5%97%E6%96%B9%E6%A1%88"><span class="toc-text">为什么是这套方案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A1%AC%E4%BB%B6%EF%BC%9ADJI-cellular-%E4%B8%80%E4%BB%A3"><span class="toc-text">硬件：DJI cellular 一代</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84"><span class="toc-text">整体结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2%E6%B5%81%E7%A8%8B%E6%A6%82%E8%A6%81"><span class="toc-text">部署流程概要</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%85%E5%A4%96%E7%BD%91%E8%AE%BF%E9%97%AE"><span class="toc-text">内外网访问</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%AA%8C%E8%AF%81%E7%A0%81%E8%87%AA%E5%8A%A8%E5%A1%AB%E5%85%85"><span class="toc-text">验证码自动填充</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E4%B8%8B%E6%9D%A5"><span class="toc-text">用下来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%B4%E8%B0%A2"><span class="toc-text">致谢</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/08/sim-card-hosting-with-dji-cellular/" title="使用DJI cellular替代无忧行托管sim卡">使用DJI cellular替代无忧行托管sim卡</a><time datetime="2026-12-08T12:00:00.000Z" title="发表于 2026-12-08 20:00:00">2026-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/15/autonomous-vehicle-timesync/" title="从零搭建自动驾驶车：传感器的时间同步与触发">从零搭建自动驾驶车：传感器的时间同步与触发</a><time datetime="2026-08-15T15:49:00.000Z" title="发表于 2026-08-15 23:49:00">2026-08-15</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/14/autonomous-vehicle-retrofit/" title="从零搭建自动驾驶车：车辆和传感器改装手册">从零搭建自动驾驶车：车辆和传感器改装手册</a><time datetime="2026-08-14T21:00:00.000Z" title="发表于 2026-08-15 05:00:00">2026-08-15</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/04/thinking-about-vibe-coding-project/" title="vibe coding 的软件工程感想">vibe coding 的软件工程感想</a><time datetime="2026-08-04T10:10:00.000Z" title="发表于 2026-08-04 18:10:00">2026-08-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/26/hexo-picbed-dns/" title="Hexo 图床方案和国内解析优化">Hexo 图床方案和国内解析优化</a><time datetime="2026-04-26T12:30:00.000Z" title="发表于 2026-04-26 20:30:00">2026-04-26</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2017 - 2026 By Yvon Shong</span></div><div class="footer_custom_text"><a href="/about/">关于</a> | <a href="/privacy/">隐私政策</a> | <a href="mailto:i@yvonshong.com">联系我</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.2"></script><script src="/js/main.js?v=5.5.2"></script><script src="https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+
+  const disqusReset = conf => {
+    window.DISQUS && window.DISQUS.reset({
+      reload: true,
+      config: conf
+    })
+  }
+
+  const loadDisqus = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyDisqus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    window.disqus_identifier = isShuoshuo ? path : '/2026/12/08/sim-card-hosting-with-dji-cellular/'
+    window.disqus_url = isShuoshuo ? location.origin + path : 'https://yvonshong.com/2026/12/08/sim-card-hosting-with-dji-cellular/'
+
+    const disqus_config = function () {
+      this.page.url = disqus_url
+      this.page.identifier = disqus_identifier
+      this.page.title = '使用DJI cellular替代无忧行托管sim卡'
+    }
+
+    if (window.DISQUS) disqusReset(disqus_config)
+    else {
+      const script = document.createElement('script')
+      script.src = 'https://shong.disqus.com/embed.js'
+      script.setAttribute('data-timestamp', +new Date())
+      document.head.appendChild(script)
+    }
+
+    btf.addGlobalFn('themeChange', () => disqusReset(disqus_config), 'disqus')
+  }
+
+  const getCount = async() => {
+    try {
+      const eleGroup = document.querySelector('#post-meta .disqus-comment-count')
+      if (!eleGroup) return
+      const cleanedLinks = eleGroup.href.replace(/#post-comment$/, '')
+
+      const res = await fetch(`https://disqus.com/api/3.0/threads/set.json?forum=shong&api_key=&thread:link=${cleanedLinks}`,{
+        method: 'GET'
+      })
+      const result = await res.json()
+
+      const count = result.response.length ? result.response[0].posts : 0
+      eleGroup.textContent = count
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Disqus' === 'Disqus'
+      ? window.shuoshuoComment = { loadComment: loadDisqus }
+      : window.loadOtherComment = loadDisqus
+    return
+  }
+
+  if ('Disqus' === 'Disqus' || !false) {
+    if (false) btf.loadComment(document.getElementById('disqus_thread'), loadDisqus)
+    else {
+      loadDisqus()
+      
+    }
+  } else {
+    window.loadOtherComment = loadDisqus
+  }
+})()</script></div><script src="https://gcore.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      false
+        ? (usePjax ? pjax.loadUrl('/404') : window.location.href = '/404')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><script>(() => {
+  const option = null
+  const config = {"site_uv":false,"site_pv":false,"page_pv":false,"token":null}
+
+  const runTrack = () => {
+    if (typeof umami !== 'undefined' && typeof umami.track === 'function') {
+      umami.track(props => ({ ...props, url: window.location.pathname, title: GLOBAL_CONFIG_SITE.title }))
+    } else {
+      console.warn('Umami Analytics: umami.track is not available')
+    }
+  }
+
+  const loadUmamiJS = () => {
+    btf.getScript('https://cloud.umami.is/script.js', {
+      'data-website-id': 'cbd4ce8c-a802-44c5-a575-becccd8a82ae',
+      'data-auto-track': 'false',
+      ...option
+    }).then(() => {
+      runTrack()
+    }).catch(error => {
+      console.error('Umami Analytics: Error loading script', error)
+    })
+  }
+
+  const getData = async (isPost) => {
+    try {
+      const now = Date.now()
+      const keyUrl = isPost ? `&url=${window.location.pathname}` : ''
+      const headerList = { 'Accept': 'application/json' }
+
+      if (true) {
+        headerList['Authorization'] = `Bearer ${config.token}`
+      } else {
+        headerList['x-umami-api-key'] = config.token
+      }
+
+      const res = await fetch(`https://cloud.umami.is/api/websites/cbd4ce8c-a802-44c5-a575-becccd8a82ae/stats?startAt=0000000000&endAt=${now}${keyUrl}`, {
+        method: "GET",
+        headers: headerList
+      })
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`)
+      }
+
+      return await res.json()
+    } catch (error) {
+      console.error('Umami Analytics: Failed to fetch data', error)
+      throw error
+    }
+  }
+
+  const insertData = async () => {
+    try {
+      if (GLOBAL_CONFIG_SITE.pageType === 'post' && config.page_pv) {
+        const pagePV = document.getElementById('umamiPV')
+        if (pagePV) {
+          const data = await getData(true)
+          if (data && data.pageviews && typeof data.pageviews.value !== 'undefined') {
+            pagePV.textContent = data.pageviews.value
+          } else {
+            console.warn('Umami Analytics: Invalid page view data received')
+          }
+        }
+      }
+
+      if (config.site_uv || config.site_pv) {
+        const data = await getData(false)
+
+        if (config.site_uv) {
+          const siteUV = document.getElementById('umami-site-uv')
+          if (siteUV && data && data.visitors && typeof data.visitors.value !== 'undefined') {
+            siteUV.textContent = data.visitors.value
+          } else if (siteUV) {
+            console.warn('Umami Analytics: Invalid site UV data received')
+          }
+        }
+
+        if (config.site_pv) {
+          const sitePV = document.getElementById('umami-site-pv')
+          if (sitePV && data && data.pageviews && typeof data.pageviews.value !== 'undefined') {
+            sitePV.textContent = data.pageviews.value
+          } else if (sitePV) {
+            console.warn('Umami Analytics: Invalid site PV data received')
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Umami Analytics: Failed to insert data', error)
+    }
+  }
+
+  btf.addGlobalFn('pjaxComplete', runTrack, 'umami_analytics_run_track')
+  btf.addGlobalFn('pjaxComplete', insertData, 'umami_analytics_insert')
+
+
+  loadUmamiJS()
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', insertData)
+  } else {
+    setTimeout(insertData, 100)
+  }
+})()</script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="Search..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.2"></script></div></div></body></html>

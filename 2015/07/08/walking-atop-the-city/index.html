@@ -1,0 +1,558 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>走在城市之巅 | Yvon Shong</title><meta name="author" content="Yvon Shong"><meta name="copyright" content="Yvon Shong"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="2015年6月25日至7月3日 最酷炫是莫过于还没出珠海手机就坏掉了…然后自己全凭一纸地图浪在异地。 背着个包拿着相机，在地铁上没得手机玩只能看着周围的人，在路上迷路找不到北全靠路牌与路人，与宾馆的联系全靠路边的IC卡电话，每天去网吧收下消息。 Survivein this lonely travel. 感觉蛮棒的就是没有手机，专心于景色与路人了。 而这片傻逼文取名叫“走在城市之巅”大概又是哪根中">
+<meta property="og:type" content="article">
+<meta property="og:title" content="走在城市之巅">
+<meta property="og:url" content="https://yvonshong.com/2015/07/08/walking-atop-the-city/">
+<meta property="og:site_name" content="Yvon Shong">
+<meta property="og:description" content="2015年6月25日至7月3日 最酷炫是莫过于还没出珠海手机就坏掉了…然后自己全凭一纸地图浪在异地。 背着个包拿着相机，在地铁上没得手机玩只能看着周围的人，在路上迷路找不到北全靠路牌与路人，与宾馆的联系全靠路边的IC卡电话，每天去网吧收下消息。 Survivein this lonely travel. 感觉蛮棒的就是没有手机，专心于景色与路人了。 而这片傻逼文取名叫“走在城市之巅”大概又是哪根中">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pic.yvonshong.com/2015/walking-atop-the-city-15.webp">
+<meta property="article:published_time" content="2015-07-08T17:35:00.000Z">
+<meta property="article:modified_time" content="2026-12-09T11:07:14.106Z">
+<meta property="article:author" content="Yvon Shong">
+<meta property="article:tag" content="Yvon Shong, 个人博客, 技术, 随笔, 摄影, 算法， 自动驾驶， 全栈开发">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://pic.yvonshong.com/2015/walking-atop-the-city-15.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "走在城市之巅",
+  "url": "https://yvonshong.com/2015/07/08/walking-atop-the-city/",
+  "image": "https://pic.yvonshong.com/2015/walking-atop-the-city-15.webp",
+  "datePublished": "2015-07-08T17:35:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Yvon Shong",
+      "url": "https://yvonshong.com"
+    }
+  ]
+}</script><link rel="shortcut icon" href="https://pic.yvonshong.com/screenshot-20251210-230924.webp"><link rel="canonical" href="https://yvonshong.com/2015/07/08/walking-atop-the-city/"><link rel="preconnect" href="https://gcore.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.5.2"><link rel="stylesheet" href="https://gcore.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', () => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script async="async" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle = window.adsbygoogle || []).push({
+  google_ad_client: 'ca-pub-7920127555199797',
+  enable_page_level_ads: 'true'
+});</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":true,"top_n_per_article":1,"unescape":false,"pagination":{"enable":true,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://gcore.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '走在城市之巅',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 6.3.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="Yvon Shong" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/HAbatdcnuM37PKf.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">71</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">26</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/categories/tech/"><i class="fa-fw fas fa-microchip"></i><span> 技术</span></a></div><div class="menus_item"><a class="site-page" href="/categories/essay/"><i class="fa-fw fas fa-pen-nib"></i><span> 随笔</span></a></div><div class="menus_item"><a class="site-page" href="https://yvonshong.com/gallery/"><i class="fa-fw fas fa-images"></i><span> 画廊</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://pic.yvonshong.com/2015/walking-atop-the-city-15.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Yvon Shong</span></a><a class="nav-page-title" href="/"><span class="site-name">走在城市之巅</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/categories/tech/"><i class="fa-fw fas fa-microchip"></i><span> 技术</span></a></div><div class="menus_item"><a class="site-page" href="/categories/essay/"><i class="fa-fw fas fa-pen-nib"></i><span> 随笔</span></a></div><div class="menus_item"><a class="site-page" href="https://yvonshong.com/gallery/"><i class="fa-fw fas fa-images"></i><span> 画廊</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">走在城市之巅</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2015-07-08T17:35:00.000Z" title="发表于 2015-07-09 01:35:00">2015-07-09</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/essay/">essay</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3.3k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>9分钟</span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>2015年6月25日至7月3日</p>
+<p>最酷炫是莫过于还没出珠海手机就坏掉了…然后自己全凭一纸地图浪在异地。</p>
+<p>背着个包拿着相机，在地铁上没得手机玩只能看着周围的人，在路上迷路找不到北全靠路牌与路人，与宾馆的联系全靠路边的IC卡电话，每天去网吧收下消息。</p>
+<p>Survivein this lonely travel.</p>
+<p>感觉蛮棒的就是没有手机，专心于景色与路人了。</p>
+<p>而这片傻逼文取名叫“走在城市之巅”大概又是哪根中二神经还没消停下来觉得自己提前去感受了下曾经考虑去搬砖的城市我真的是哔了狗了。。。少po图，图大都在 <a target="_blank" rel="noopener external nofollow noreferrer" href="http://user.qzone.qq.com/240520360/photo/V11ghjRO0wxyMT/">QQ 空间相册</a>里辣。。。</p>
+<p>南京-珠海-深圳-香港-广州-南京</p>
+<p>我记得高二那年读到过一句话，“在不断变化的城市中，清晰的肯定着自身的存在。”——安藤忠雄</p>
+<span id="more"></span>
+
+<h1 id="珠海"><a href="#珠海" class="headerlink" title="珠海"></a>珠海</h1><p>论为什么忽然有这次远行，还算作自己的gap week…是两周前我伙伴告诉我她要出国了。。。</p>
+<p>我犹豫了两天。。。然后在考试周才开始的时候火急火燎制定下了行程。。。提前一周策划我也是醉醉哒（觉得自己越来越厉害了呢。。。攻略都准备得差不多就是谁特么会想到唯一的通讯工具手机会挂掉！）</p>
+<p>在犹豫的时候我跟某只说过在考虑留下来还是去的问题…最后倒还是决定去珠海了啦</p>
+<p>关于这件事讲过很多也懒得讲了啦，虽然你说 我后来想起 会不会偷偷的怪你，可是现在，我后悔了。</p>
+<p>考最后一门的时候，南京开始了它的暴雨季，毅然决定拖下鞋子冒雨飞奔回去换洗之后马上滚蛋！</p>
+<p>飞机转大巴，珠海除了紫外线太太太强真的其他都比周围城市都好的赶脚啊！</p>
+<p>和苧到处去玩~吃吃吃！粤菜感觉蛮怪的。。。</p>
+<p>可是和你的感觉仍然是当初在高升桥一起吃芒果班戳一样，和当初不舍的分班与分别一样，和这么久你的照看一样。</p>
+<p>和你一起逛公园，逛艺术馆，逛学校，吃冰，看电影，排队等早茶。</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-00.webp"></p>
+<p>告别的时候我觉得一定要拥抱才好。</p>
+<p>记得有一年你去欧洲，我晚上躲在被子里和你发短讯，</p>
+<p>对，就是时差。</p>
+<p>可是那时我最大的感受是 如果见不到的话，一万公里和一个转身的距离，也没有什么差别。</p>
+<p>今年歌歌回来我也没有见到，其实于我而言也就跟没回来一样。所以来珠海见你。。。当然也不希望是近年最后一面&gt; &lt;</p>
+<p>珠海是个好地方，除了太晒晒晒晒，在珠海的最后一晚，我离开唐家去香洲区那边住，住进一个超级棒的青旅，打通了上下两套房，添置了各种各样的东西，店里多是深圳过来的旅客，晚上一起在阳台吹风，超级惬意的是我们争着坐阳台上的俩摇椅。</p>
+<p>继白天登上景山看珠海的海岸线与城市后，发现这个城市的夜，天上飘的干净的云，被光线照得半明半暗，被海风吹得流动得飞快，夜里在情侣路上骑游回来，坐在阳台的摇椅上，和店里的人聊着天，看着对面万恶的资本主义Macau，好亮，好暖。</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-02.webp"></p>
+<p>愿在彼岸安好</p>
+<h1 id="深圳"><a href="#深圳" class="headerlink" title="深圳"></a>深圳</h1><p>于是我又踏上了一个人的旅行</p>
+<p>在离开珠海的时候手机意外的升上了Win10 for Mobile预览版然后有些bug根本不能忍我就重置结果就蓝屏了：）</p>
+<p>从九州港到深圳蛇口船上的我，内心几乎是崩溃的，这样 买的HK电话卡后面根本用不上了。。。</p>
+<p>我就先不管先去深圳世界之窗逛，才到大门浓浓一股山寨风。。。</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-03.webp"></p>
+<p>我果断前去华强北修手机，走了几道只觉得我诺记果然没落了。。一家都没看到。。。</p>
+<p>也是这个时候，萌生了去网吧查的想法，接下来几天一发不可收拾。。。</p>
+<p>毕竟没有手机啥都查不了，在深圳完全是靠简单的地铁线路图来定位。</p>
+<p>进网吧想刷机，总之失败了，加上我QQ开了设备锁（我讨厌二步验证）后面全靠某只的小号聊聊天…和在路上找电话亭用我留存多年的有限期是永远的IC电话卡给我姐打电话远程协助。。。（顿时发现我好像除了家人只背得几个人的电话了惹）（我的攻略和通讯录全存在OneDrive的OneNote和People里 浏览器可打开看）</p>
+<p>这些都是细节了。。。我不得不思考我接下来几天该怎么过</p>
+<p>手机是懒得修了。。。（麻痹我回南京用自己电脑一刷就好了！shiiiiiiiiiiiiiiiiit！我听了我室友的建议不带电脑！）然而我最心疼的是不能用手机拍夜景了。。。心疼Lumia</p>
+<p>anyway，最后决定，不用手机不用网，就拿一相机轻装上阵，手持一纸地图，感谢当初玩的街景游戏GeoGuess …我这是在玩现实版简单模式的根据眼前所见来猜自己在哪啊= =</p>
+<p>在深圳的一日也就这样迷人般的度过。。。全特么是之后的铺垫啊。。。华强北我至少走了三次</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-04.webp"></p>
+<p>对了窝还在罗湖地铁站被骗了10块钱！骗子找我借钱根本还是不好意思推辞啊….口亨！</p>
+<p>晚上回青旅，听店里其他有的人是来找工作的，就听有人说，“在广州的话，你会疯掉的，这边生活节奏太快了”</p>
+<h1 id="HK"><a href="#HK" class="headerlink" title="HK"></a>HK</h1><p>年前的时候办了通行证想着不能浪费于是就顺路来了…进入HK的时候，脑子里满满都是去年踏上宝岛台湾的感觉，熟悉的繁体字，罗湖口岸的地铁就像台铁一样，熟悉的左行右立的手扶电梯。</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-05.webp"></p>
+<p>一下地铁全是殡仪馆把我吓到了。。。。走出来各种棺材各种花圈</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-06.webp"></p>
+<p>然后半迷糊根本地图上没标小路走着走着居然绕到了PolyU，只是想借道去博物馆的…</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-07.webp"></p>
+<p>香港历史博物馆，看到下面特展的金缕玉衣我觉得我值回票价了…最近正在看盗墓笔记…</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-08.webp"></p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-09.webp"></p>
+<p>星光大道</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-10.webp"></p>
+<p>林青霞[doge]</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-11.webp"></p>
+<p>感觉这就是印象中的HK</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-12.webp"></p>
+<p>女人街，感觉HK的各种街后面去的啥啥街都蛮坑的，小摊小贩占满一条街的意思嘛</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-13.webp"></p>
+<p>你们搞的这个纪念碑啊！excited！</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-14.webp"></p>
+<p>大概最漂亮的真的就是维港了（不过我觉得我给gayhub打了好多广告…）比黄浦江漂亮 后面太平山有起起伏伏的光点</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-15.webp"></p>
+<p>大概就是面瘫已经懒得摆pose了这一路就随地坐来照</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-16.webp"></p>
+<p>第二天入夜，我坐peak tram上了太平山顶，在小火车上，做好了俯瞰维港夜景的准备，还是在一棵树晃过露出的罅隙间，被城市夜景所震撼到了（我乡下人。。。）</p>
+<p>妈蛋手机坏了 收到的验证码看不到进不了蜡像馆浪费了我100+…</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-17.webp"></p>
+<p>还懒得去渲染加滤镜，觉得，这座城市，还蛮好的，每一个小光点，都是有人在这里生活</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-18.webp"></p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-19.webp"></p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-20.webp"></p>
+<p>翌日，7.1 逢周三 很多馆免费开放</p>
+<p>（真是不小心选了个好时候….HK回归18周年）</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-21.webp"></p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-22.webp"></p>
+<p>后来用门口的投币电话打了个长途233 我看大概20秒就跳1块钱…真的收复回来了么233….</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-23.webp"></p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-24.webp"></p>
+<p>后来再逛逛，我就离开了HK，感觉有很多有趣的地方，都没太清楚记下来，大都在相册里吧</p>
+<p>我就不说在HK用电脑的事情了…居然进了家外国人开的网吧没中文字体 就全乱码</p>
+<p>哦最后一个晚上在青旅遇到个韩国棒子小哥，30多岁，我们居然用英文聊到2点多（英语渣我自己都怕怕…留了邮箱 后来我回南京后发现他给我发了封邮件 他在深水湾夕阳下的照片</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-25.webp"></p>
+<p>（互译蛮棒）</p>
+<h1 id="广州"><a href="#广州" class="headerlink" title="广州"></a>广州</h1><p>出了关到深圳，做广深铁路 90min到了广州 吸取深圳教学先搞定住宿（妈蛋居然没留具体门牌号 我还是拜托我姐远程协助的）</p>
+<p>由于选择广州塔附近，晚上去看广州塔和珠江</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-26.webp"></p>
+<p>那时候在想，独自对着广州塔吃着烧烤好像也不是蛮孤独。（所以我居然吃了60+（那瓶水都好像小蛮腰</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-27.webp"></p>
+<p>没拍正 伐开森</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-28.webp"></p>
+<p>翌日，去某只推荐的海珠新城的图书馆</p>
+<p>我猜广州是分了新老城区来建设的，不然不会扩张到佛山去了。。。</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-29.webp"></p>
+<p>【市立图书馆之光——广州图书馆】真的是我给的最高评价</p>
+<p>绝壁是市立图书馆之光，能超过大多数独立书店</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-30.webp"></p>
+<p>不过电梯效率蛮低</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-31.webp"></p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-32.webp"></p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-33.webp"></p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-34.webp"></p>
+<p>负一楼的餐厅</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-35.webp"></p>
+<p>想想高中一直混的成都市图书馆。。。真的寒酸加心疼。。。。</p>
+<p>广东省博物馆 修得很大 走得累死 乏善可陈</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-36.webp"></p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-37.webp"></p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-38.webp"></p>
+<p>去越秀公园 就为了个五羊雕像走得我快虚脱了。。。。（为Cortana打广告</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-39.webp"></p>
+<p>我机智的买了一日通（HK也是）（上海也有用过！）随便做地铁咯 去了中山纪念堂</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-40.webp"></p>
+<p>这里曾是总统府？不太理解，for sun yet-sen？但他不是总统啊= =（不过里面的展览馆我终于知道为什么他葬在中山陵了= =）</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-41.webp"></p>
+<p>圣心大教堂</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-42.webp"></p>
+<p>上下九步行街</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-43.webp"></p>
+<p>行程的起点与终结，广州白云机场-南京浦口机场</p>
+<p><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/2015/walking-atop-the-city-44.webp"></p>
+<h1 id="末"><a href="#末" class="headerlink" title="末"></a>末</h1><p>其实手机坏掉了也蛮好的（自我安慰）</p>
+<p>旅途的过程中，我在地铁上全是观察周围的人，向他人问路，感受市民的态度（终究不及湾湾…）</p>
+<p>在青旅和他人聊天，打工阿三，棒子小哥，广州超级热心的店主</p>
+<p>也算是努力挤着去感受这些城市</p>
+<p>可是我也会感受到满满的压力，深圳那晚那句“你会疯掉的”，广州时是几个长住客相当于合租在一个房子里，在北上广深的压力。</p>
+<p>毕竟也只是个外来的旅客，城市始终想对你展示他的善意，所以我在看到广州图书馆的时候察觉一座城市对这些的尊重</p>
+<p>那顿一个人的烧烤，我特别想单独说，说我当时没有手机，在广州塔附近的街边，独自吃着烧烤，可是 我并没感受到孤独。</p>
+<p>我记得我去年这个时候去的湾湾，那段时间内心充满疑惑，在花莲去往七星潭的一个下坡小巷里，一下什么都变得释然。那段时间自己一个人旅行，可是并没心生困意。然而回来在南京复习的一个月啊，多少内心波折，失意受挫，开始打游戏逃避，而可笑的是那款游戏叫做 Minecraft 我的世界。我躲在自己的世界里，我开始一反常态的害怕孤独。</p>
+<p>由此接下来的经月，我都萌生了阴影。我 开始 惧怕 孤独。</p>
+<p>可是又过了一年，认识的人开始重复走我当时走的路，我深刻的认识到自己当时的错误。</p>
+<p>也就是说，至少我看清了我所真正惧怕之物，那破与立之法自然也能找到。</p>
+<p>在HK一个人在太平山顶俯瞰维港，写明信片，在广州一个人的烧烤，忽然觉得我真的明白了开头安藤忠雄说的那句话，我清晰的肯定着自身的存在。今时今日的我，我所经历的，与那时的不一样，所以，我才并没有惧怕此行的孤独。</p>
+<p>（写得真是意识流晦涩难懂…）</p>
+<p>这一年来我还懂得了好多，可我也说我还有好多不懂，这些 择日再说吧。</p>
+<p>不需此行，即使我有好多细节都已经忘了，至少我见到了想见的人，和不一样的风景，收获了几个让自己难忘的瞬间，足矣。</p>
+<p>ps: 既然这次珠三角求生记已经成功！下一次，我真的可以考虑独自去非汉语国家了惹！！！！！（尼玛粤语完全听不懂好么？）（HK的Seven店员问我要#￥%还是%*&amp;？我都听不懂只有说第一个….哦他们居然把咖啡读作加菲…）好想去霓虹啊啊啊啊啊啊啊啊啊搞不定签证啊啊啊啊啊啊啊啊啊啊啊</p>
+<p>以上</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://yvonshong.com">Yvon Shong</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://yvonshong.com/2015/07/08/walking-atop-the-city/">https://yvonshong.com/2015/07/08/walking-atop-the-city/</a></span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="https://pic.yvonshong.com/2015/walking-atop-the-city-15.webp" data-sites="facebook,twitter,wechat,weibo"></div><link rel="stylesheet" href="https://gcore.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://gcore.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>人民币版的赞</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="https://pic.yvonshong.com/It31kXcofTA9UB2.webp" rel="external nofollow noreferrer" target="_blank"><img class="post-qr-code-img" src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/It31kXcofTA9UB2.webp" alt="Wechat"/></a><div class="post-qr-code-desc">Wechat</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2015/08/31/summer-in-chongqing/" title="随轻轨呼啸而过的夏天 -- 记重庆社会实践之消失的棒棒"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">随轻轨呼啸而过的夏天 -- 记重庆社会实践之消失的棒棒</div></div><div class="info-2"><div class="info-item-1">在开学一周内，我敲下了这篇感悟，在开学前的十天里，我们六人，前往了山城重庆，去调查那即将消失的棒棒。 我是一名四川人，自然对重庆有着特殊的印象，无论是巴蜀人特爱的辣椒，夏天也要吃出满头大汗的火锅，还是川渝地区的美女。巴与蜀，1997 年，重庆从四川省分出作直辖，自然我是年幼无感，这次却是我记事以来第一次踏上这片土地。   论说重庆和四川的差别，自然是重庆这依山而建的城市，轻轨在山体与楼房之间穿梭，嘉陵江汇流，这几天下来，对重庆的感觉颇为微妙。巴蜀因湿寒而特爱火锅，以此祛除体内的寒气，火锅当然是麻油加酸，成都会加耗油，绝非江浙地区的花生酱等佐料。重庆的火锅与成都的火锅又不太相同，他强调的是辣，而特辣的级别却并不会另我难以接受（可能是成都人练出来的？我伙伴都挺难以承受这辣的，甚至得将食材在锅里煮后得在白水里涮一番褪去表面的辣油），而成都更偏重于麻，火锅里的花椒有时挑出来能放满一碗，辣在舌后，麻在唇口。一说到川菜，人们就会想到大把的花椒和辣椒。说到两地到底哪边的饮食更美味，其实也是一个非常纠结的问题。重庆代表认为，大菜当然是重庆江湖菜取胜，麻辣鲜香俱全，而成都方面在小吃上做得更好，口感...</div></div></div></a><a class="pagination-related" href="/2014/08/30/lonely/" title="一个人活"><img class="cover" src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/psbtw.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">一个人活</div></div><div class="info-2"><div class="info-item-1">故事 大概要从两个月前出发的一个人的旅行 开始说起 2014 年 7 月 4 日前往厦门 于 7 月 9 日金门中转飞往台湾 后顺时针独自环岛 经台中 彰化 台北 花莲 垦丁 7 月 16 日于高雄佛光山参加禅学营 5 天后随营前往台南 嘉义 新北 台北 后独自回上海 于 7 月 27 日返回南京   关于厦门 在鼓浪屿上住了两天 晨起沿着海边能趁游人还未来时感受下小岛的静谧 鼓浪屿论旅游算是极佳之处 沙滩下海游泳 在厦门本岛环岛路沿着海边骑了一下午的自行车 因为心中一直有着对海咸湿的梦 然后去了台湾 很多人觉得一个人说走的旅行很酷 可是大概不然 那 24 天的旅行里 其实也没多少人能完全忍受孤独 我到达台湾的第一天 没有开漫游电话也没有翻网墙来预订住宿 什么都没有准备 就这样一个人拖着行李先找住宿 甚至想不至于第一天就流浪街头吧 不过我倒是知道要做什么 我准备好了各个青旅的资料 然后先直接去买电话卡 再一个一个拨就好 主要看当天是否有空房 其实感触还真的蛮大的 台湾更多的是中華文化 像是传承了真正的传统 初到彰化 一个人拉着行李 路上的阿姨关心我是哪家小孩要去哪 我说我是大陆的...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="disqus_thread"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://pic.yvonshong.com/screenshot-20251210-230924.webp" data-lazy-src="https://pic.yvonshong.com/HAbatdcnuM37PKf.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Yvon Shong</div><div class="author-info-description">人生应当如盛夏🔆</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">71</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">26</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener external nofollow noreferrer" href="http://zhihu.com/people/yvonshong"><i class="fab fa-zhihu"></i><span>关注知乎</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://space.bilibili.com/6083595" rel="external nofollow noreferrer" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a><a class="social-icon" href="http://github.com/yvonshong" target="_blank" title="Github"><i class="fab fa-github" style="color: #dbd6d1;"></i></a><a class="social-icon" href="mailto:i@yvonshong.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #f0ad4e;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #f26522;"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%8F%A0%E6%B5%B7"><span class="toc-text">珠海</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%B7%B1%E5%9C%B3"><span class="toc-text">深圳</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#HK"><span class="toc-text">HK</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%B9%BF%E5%B7%9E"><span class="toc-text">广州</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%9C%AB"><span class="toc-text">末</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/08/sim-card-hosting-with-dji-cellular/" title="使用DJI cellular替代无忧行托管sim卡">使用DJI cellular替代无忧行托管sim卡</a><time datetime="2026-12-08T12:00:00.000Z" title="发表于 2026-12-08 20:00:00">2026-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/15/autonomous-vehicle-timesync/" title="从零搭建自动驾驶车：传感器的时间同步与触发">从零搭建自动驾驶车：传感器的时间同步与触发</a><time datetime="2026-08-15T15:49:00.000Z" title="发表于 2026-08-15 23:49:00">2026-08-15</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/14/autonomous-vehicle-retrofit/" title="从零搭建自动驾驶车：车辆和传感器改装手册">从零搭建自动驾驶车：车辆和传感器改装手册</a><time datetime="2026-08-14T21:00:00.000Z" title="发表于 2026-08-15 05:00:00">2026-08-15</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/04/thinking-about-vibe-coding-project/" title="vibe coding 的软件工程感想">vibe coding 的软件工程感想</a><time datetime="2026-08-04T10:10:00.000Z" title="发表于 2026-08-04 18:10:00">2026-08-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/26/hexo-picbed-dns/" title="Hexo 图床方案和国内解析优化">Hexo 图床方案和国内解析优化</a><time datetime="2026-04-26T12:30:00.000Z" title="发表于 2026-04-26 20:30:00">2026-04-26</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2017 - 2026 By Yvon Shong</span></div><div class="footer_custom_text"><a href="/about/">关于</a> | <a href="/privacy/">隐私政策</a> | <a href="mailto:i@yvonshong.com">联系我</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.2"></script><script src="/js/main.js?v=5.5.2"></script><script src="https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+
+  const disqusReset = conf => {
+    window.DISQUS && window.DISQUS.reset({
+      reload: true,
+      config: conf
+    })
+  }
+
+  const loadDisqus = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyDisqus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    window.disqus_identifier = isShuoshuo ? path : '/2015/07/08/walking-atop-the-city/'
+    window.disqus_url = isShuoshuo ? location.origin + path : 'https://yvonshong.com/2015/07/08/walking-atop-the-city/'
+
+    const disqus_config = function () {
+      this.page.url = disqus_url
+      this.page.identifier = disqus_identifier
+      this.page.title = '走在城市之巅'
+    }
+
+    if (window.DISQUS) disqusReset(disqus_config)
+    else {
+      const script = document.createElement('script')
+      script.src = 'https://shong.disqus.com/embed.js'
+      script.setAttribute('data-timestamp', +new Date())
+      document.head.appendChild(script)
+    }
+
+    btf.addGlobalFn('themeChange', () => disqusReset(disqus_config), 'disqus')
+  }
+
+  const getCount = async() => {
+    try {
+      const eleGroup = document.querySelector('#post-meta .disqus-comment-count')
+      if (!eleGroup) return
+      const cleanedLinks = eleGroup.href.replace(/#post-comment$/, '')
+
+      const res = await fetch(`https://disqus.com/api/3.0/threads/set.json?forum=shong&api_key=&thread:link=${cleanedLinks}`,{
+        method: 'GET'
+      })
+      const result = await res.json()
+
+      const count = result.response.length ? result.response[0].posts : 0
+      eleGroup.textContent = count
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Disqus' === 'Disqus'
+      ? window.shuoshuoComment = { loadComment: loadDisqus }
+      : window.loadOtherComment = loadDisqus
+    return
+  }
+
+  if ('Disqus' === 'Disqus' || !false) {
+    if (false) btf.loadComment(document.getElementById('disqus_thread'), loadDisqus)
+    else {
+      loadDisqus()
+      
+    }
+  } else {
+    window.loadOtherComment = loadDisqus
+  }
+})()</script></div><script src="https://gcore.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      false
+        ? (usePjax ? pjax.loadUrl('/404') : window.location.href = '/404')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><script>(() => {
+  const option = null
+  const config = {"site_uv":false,"site_pv":false,"page_pv":false,"token":null}
+
+  const runTrack = () => {
+    if (typeof umami !== 'undefined' && typeof umami.track === 'function') {
+      umami.track(props => ({ ...props, url: window.location.pathname, title: GLOBAL_CONFIG_SITE.title }))
+    } else {
+      console.warn('Umami Analytics: umami.track is not available')
+    }
+  }
+
+  const loadUmamiJS = () => {
+    btf.getScript('https://cloud.umami.is/script.js', {
+      'data-website-id': 'cbd4ce8c-a802-44c5-a575-becccd8a82ae',
+      'data-auto-track': 'false',
+      ...option
+    }).then(() => {
+      runTrack()
+    }).catch(error => {
+      console.error('Umami Analytics: Error loading script', error)
+    })
+  }
+
+  const getData = async (isPost) => {
+    try {
+      const now = Date.now()
+      const keyUrl = isPost ? `&url=${window.location.pathname}` : ''
+      const headerList = { 'Accept': 'application/json' }
+
+      if (true) {
+        headerList['Authorization'] = `Bearer ${config.token}`
+      } else {
+        headerList['x-umami-api-key'] = config.token
+      }
+
+      const res = await fetch(`https://cloud.umami.is/api/websites/cbd4ce8c-a802-44c5-a575-becccd8a82ae/stats?startAt=0000000000&endAt=${now}${keyUrl}`, {
+        method: "GET",
+        headers: headerList
+      })
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`)
+      }
+
+      return await res.json()
+    } catch (error) {
+      console.error('Umami Analytics: Failed to fetch data', error)
+      throw error
+    }
+  }
+
+  const insertData = async () => {
+    try {
+      if (GLOBAL_CONFIG_SITE.pageType === 'post' && config.page_pv) {
+        const pagePV = document.getElementById('umamiPV')
+        if (pagePV) {
+          const data = await getData(true)
+          if (data && data.pageviews && typeof data.pageviews.value !== 'undefined') {
+            pagePV.textContent = data.pageviews.value
+          } else {
+            console.warn('Umami Analytics: Invalid page view data received')
+          }
+        }
+      }
+
+      if (config.site_uv || config.site_pv) {
+        const data = await getData(false)
+
+        if (config.site_uv) {
+          const siteUV = document.getElementById('umami-site-uv')
+          if (siteUV && data && data.visitors && typeof data.visitors.value !== 'undefined') {
+            siteUV.textContent = data.visitors.value
+          } else if (siteUV) {
+            console.warn('Umami Analytics: Invalid site UV data received')
+          }
+        }
+
+        if (config.site_pv) {
+          const sitePV = document.getElementById('umami-site-pv')
+          if (sitePV && data && data.pageviews && typeof data.pageviews.value !== 'undefined') {
+            sitePV.textContent = data.pageviews.value
+          } else if (sitePV) {
+            console.warn('Umami Analytics: Invalid site PV data received')
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Umami Analytics: Failed to insert data', error)
+    }
+  }
+
+  btf.addGlobalFn('pjaxComplete', runTrack, 'umami_analytics_run_track')
+  btf.addGlobalFn('pjaxComplete', insertData, 'umami_analytics_insert')
+
+
+  loadUmamiJS()
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', insertData)
+  } else {
+    setTimeout(insertData, 100)
+  }
+})()</script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="Search..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.2"></script></div></div></body></html>
